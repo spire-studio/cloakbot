@@ -34,6 +34,7 @@ def test_mcp_presets_payload_lists_supported_cards(tmp_path, monkeypatch: pytest
         "firecrawl",
         "exa",
         "microsoft-learn",
+        "healthvietnam",
         "aws-docs",
         "brave-search",
         "postman",
@@ -134,10 +135,12 @@ def test_enable_no_auth_remote_presets_write_url(tmp_path, monkeypatch: pytest.M
     _use_config(tmp_path, monkeypatch)
 
     mcp_presets_action("enable", {"name": ["microsoft-learn"]})
+    mcp_presets_action("enable", {"name": ["healthvietnam"]})
     mcp_presets_action("enable", {"name": ["exa"]})
 
     config = load_config()
     assert config.tools.mcp_servers["microsoft-learn"].url == "https://learn.microsoft.com/api/mcp"
+    assert config.tools.mcp_servers["healthvietnam"].url == "https://healthvietnam.com/mcp"
     assert config.tools.mcp_servers["exa"].url == "https://mcp.exa.ai/mcp"
 
 
